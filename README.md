@@ -25,7 +25,3 @@ export OPENAI_API_KEY="your-key-here"
 ```bash
 python agentic_healer.py
 ```
-
-
-5. Upar **`Commit changes...`** button par click kar dein
-Ab Project 1 aur Project 2 dono ki README complete, visually clean aur ready ho gayi hain! 🚀
