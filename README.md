@@ -1,1 +1,18 @@
-# agentic-code-healer
+# Agentic Code Healer: Self-Correcting LLM Architecture
+
+An autonomous multi-agent system built using **LangGraph** that generates Python code, executes deterministic unit tests in an isolated sandbox, and self-corrects using reflection loops upon failures.
+
+## 🚀 Key Features
+- **Cyclic LangGraph Architecture:** State machine controlling Generator, Sandbox, and Reflector loops.
+- **Isolated Execution Sandbox:** Executes untrusted generated code safely via subprocesses with timeouts.
+- **Autonomous Self-Reflection:** Parses error tracebacks to iteratively fix edge-cases and logical bugs.
+
+## 🛠️ Tech Stack
+- LangGraph & LangChain
+- OpenAI API (or local models via vLLM/Ollama)
+- Python 3.10+
+
+## 📦 Setup & Run
+1. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
