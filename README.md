@@ -1,27 +1,36 @@
-# Agentic Code Healer: Self-Correcting LLM Architecture
+# Agentic Code Healer 🩺
 
-An autonomous multi-agent system built using **LangGraph** that generates Python code, executes deterministic unit tests in an isolated sandbox, and self-corrects using reflection loops upon failures.
+An experimental Python coding assistant with a browser interface. Describe a function, provide tests, and the LangGraph workflow generates code, runs the tests, then asks the model to revise failures.
 
-## 🚀 Key Features
-- **Cyclic LangGraph Architecture:** State machine controlling Generator, Sandbox, and Reflector loops.
-- **Isolated Execution Sandbox:** Executes untrusted generated code safely via subprocesses with timeouts.
-- **Autonomous Self-Reflection:** Parses error tracebacks to iteratively fix edge-cases and logical bugs.
+## Run the web interface
 
-## 🛠️ Tech Stack
-- LangGraph & LangChain
-- OpenAI API (or local models via vLLM/Ollama)
-- Python 3.10+
+Requirements: Python 3.10+ and an OpenAI API key.
 
-## 📦 Setup & Run
-1. Install dependencies:
 ```bash
+git clone https://github.com/samarthdhir123-ops/agentic-code-healer.git
+cd agentic-code-healer
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+cp .env.example .env
 ```
-2. Set API key:
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` and copy the template with `Copy-Item .env.example .env`.
+
+Open `.env` and replace the placeholder with your own API key, then start the app:
+
 ```bash
-export OPENAI_API_KEY="your-key-here"
+python -m streamlit run web_app.py
 ```
-3. Run the Agent:
-```bash
-python agentic_healer.py
-```
+
+Streamlit opens the interface in your browser, usually at `http://localhost:8501`. Edit the task, function signature, tests, and maximum attempts on the page. The original terminal demo still runs with `python agentic_healer.py`.
+
+## How it works
+
+The app sends your task and function signature to `gpt-4o-mini`, runs the generated Python against your assertions, and uses failures as feedback for up to five attempts. The result page shows the latest code and test output.
+
+## Safety and privacy
+
+- Your task and tests are sent to OpenAI; API usage may incur charges.
+- Your API key stays in the local `.env` file, which is ignored by Git. During generated-code execution, the app temporarily removes `OPENAI_API_KEY` from the child process environment.
+- Generated Python still runs on your computer and may access other files or network resources available to your account. This is not a secure sandbox. Use trusted, non-sensitive tasks and review the code before using it.
