@@ -39,8 +39,13 @@ if st.button("Generate & test code  →",type="primary",use_container_width=True
     else:
         state={"task":task,"signature":signature,"tests":tests,"current_code":None,"error":None,"iteration":0,"max_iterations":max_iterations,"is_success":False}
         try:
-            with st.spinner("Generating code and checking your examples…"):
-                result=workflow.invoke(state)
+            api_key=os.environ.pop("OPENAI_API_KEY",None)
+            try:
+                with st.spinner("Generating code and checking your examples…"):
+                    result=workflow.invoke(state)
+            finally:
+                if api_key is not None:
+                    os.environ["OPENAI_API_KEY"]=api_key
             st.markdown("### 03 · Agent result")
             if result["is_success"]:
                 st.success(f"All tests passed · {result['iteration']} attempt(s)")
