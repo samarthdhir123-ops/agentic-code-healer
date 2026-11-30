@@ -14,5 +14,18 @@ An autonomous multi-agent system built using **LangGraph** that generates Python
 
 ## 📦 Setup & Run
 1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
+2. Set API key:
+```bash
+export OPENAI_API_KEY="your-key-here"
+```
+3. Run the Agent:
+```bash
+python agentic_healer.py
+```
+
+
+5. Upar **`Commit changes...`** button par click kar dein
+Ab Project 1 aur Project 2 dono ki README complete, visually clean aur ready ho gayi hain! 🚀
